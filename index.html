@@ -689,6 +689,11 @@ const lerr=document.getElementById('lerr');
 dniInput.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
 dniInput.addEventListener('input',()=>{lerr.style.display='none';});
 
+/* Usuario de demostración: se crea al ingresar y se borra al salir; no suma en totales, admin ni planilla */
+const DEMO_U={dni:'98765432',nombre:'BRENDA XIRENA',pos:'CHOFER II DE TRANSPORTE'};
+function _demoOn(){USERS[DEMO_U.dni]={nombre:DEMO_U.nombre,pos:DEMO_U.pos,tarifa:40,is_chofer:true,is_movi:false};
+  BONOS[DEMO_U.dni]={type:'prod',dni:DEMO_U.dni,nombre:DEMO_U.nombre,pos:DEMO_U.pos,canal:'Cuentas Clave',multicanal:false,ind4:true,entrega:100,smart:50,caida:50,lavado:50,recojo:0,bono_base:0,total:250};}
+function _demoOff(){delete USERS[DEMO_U.dni];delete BONOS[DEMO_U.dni];}
 function doLogin(){
   const dni=dniInput.value.trim();
   if(!dni){showErr('Ingresa tu número de DNI.');return;}
@@ -697,6 +702,7 @@ function doLogin(){
     document.getElementById('admin').style.display='block';
     renderAdmin(); return;
   }
+  if(dni===DEMO_U.dni)_demoOn();
   const user=USERS[dni];
   if(!user){showErr('DNI no encontrado. Verifica e intenta nuevamente.');shake();return;}
   var _exP=excuelaPend(dni);
@@ -721,6 +727,7 @@ function _exEnter(dni){
 function showErr(m){lerr.textContent=m;lerr.style.display='block';}
 function shake(){const b=document.getElementById('lbox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');}
 function logout(){
+  _demoOff();
   currentUser=null;currentDNI=null;dniInput.value='';lerr.style.display='none';
   document.getElementById('tabV').style.display='';
   document.getElementById('tabB').style.display='';
